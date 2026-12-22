@@ -319,6 +319,25 @@ body {
 .chapter-copy > :last-child { margin-bottom: 0; }
 .chapter a { color: inherit; text-underline-offset: .23em; }
 
+.olympics .chapter-copy {
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.olympics .chapter-copy h1,
+.olympics .chapter-copy h2 {
+  margin-block: 22px 10px;
+}
+
+.olympics .chapter-copy h1 {
+  margin-top: 0;
+}
+
+.olympics .chapter-copy p {
+  margin: 0 0 12px;
+  hyphens: none;
+}
+
 .card.active {
   flex-grow: 5;
   background: var(--panel);
