@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="snowboarding.">
+  <title>Snowboarding</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="row" aria-label="Snowboarding">
+    <section class="card intro">
+      <div class="scene intro-scene" aria-hidden="true">
+        <img class="intro-sky" src="art/sun.png" width="837" height="1674" alt="">
+        <img class="peak peak-low" src="art/Polygon 1.png" width="637" height="431" alt="">
+        <img class="peak peak-high" src="art/Polygon 2.png" width="670" height="560" alt="">
+        <div class="distant-snow">
+          <img src="art/Subtract.png" width="1693" height="467" alt="">
+        </div>
+        <div class="foreground-snow">
+          <img src="art/Subtract-1.png" width="1758" height="1023" alt="">
+        </div>
+        <span class="card-number">1</span>
+      </div>
+      <h2 class="card-heading">
+        <button class="card-toggle" id="intro-toggle" type="button" aria-expanded="false" aria-controls="intro-content">
+          <span class="card-title">Introduction</span>
+          <span class="action-icon" aria-hidden="true"></span>
+        </button>
+      </h2>
+      <div class="chapter" id="intro-content" role="region" aria-labelledby="intro-toggle" inert>
+        <div class="chapter-copy">
+          <p>Placeholder</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card gear">
+      <div class="scene gear-scene" aria-hidden="true">
+        <img class="gear-drift" src="art/Mask group (1).png" width="837" height="1674" alt="">
+        <img class="board" src="art/Group 3.png" width="827" height="912" alt="">
+        <span class="card-number">2</span>
+      </div>
+      <h2 class="card-heading">
+        <button class="card-toggle" id="gear-toggle" type="button" aria-expanded="false" aria-controls="gear-content">
+          <span class="card-title">Rules &amp; Gear</span>
+          <span class="action-icon" aria-hidden="true"></span>
+        </button>
+      </h2>
+      <div class="chapter" id="gear-content" role="region" aria-labelledby="gear-toggle" inert>
+        <div class="chapter-copy">
+          <p>Placeholder</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card olympics">
+      <div class="scene olympics-scene" aria-hidden="true">
+        <div class="rings">
+          <img class="ring-outline" src="art/Union-1.png" width="952" height="1909" alt="">
+          <img class="ring-colors" src="art/Group 1.png" width="1003" height="1960" alt="">
+        </div>
+        <span class="card-number">3</span>
+      </div>
+      <h2 class="card-heading">
+        <button class="card-toggle" id="olympics-toggle" type="button" aria-expanded="false" aria-controls="olympics-content">
+          <span class="card-title">Olympics</span>
+          <span class="action-icon" aria-hidden="true"></span>
+        </button>
+      </h2>
+      <div class="chapter" id="olympics-content" role="region" aria-labelledby="olympics-toggle" inert>
+        <div class="chapter-copy">
+          <p>Placeholder</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const cards = [...document.querySelectorAll(".card")];
+    const row = document.querySelector(".row");
+
+    function selectCard(selectedCard) {
+      cards.forEach((card) => {
+        const expanded = card === selectedCard;
+        const toggle = card.querySelector(".card-toggle");
+        const chapter = card.querySelector(".chapter");
+
+        card.classList.toggle("active", expanded);
+        toggle.setAttribute("aria-expanded", String(expanded));
+        chapter.inert = !expanded;
+        if (expanded) chapter.scrollTop = 0;
+      });
+
+      row.classList.toggle("has-active", Boolean(selectedCard));
+    }
+
+    cards.forEach((card) => {
+      const toggle = card.querySelector(".card-toggle");
+
+      toggle.addEventListener("click", () => {
+        selectCard(card.classList.contains("active") ? null : card);
+
+        if (card.classList.contains("active") && window.matchMedia("(max-width: 760px)").matches) {
+          const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const transitions = cards.flatMap((item) => item.getAnimations());
+          Promise.allSettled(transitions.map((transition) => transition.finished)).then(() => {
+            if (card.classList.contains("active")) {
+              toggle.scrollIntoView({ block: "nearest", behavior: motion ? "instant" : "smooth" });
+            }
+          });
+        }
+      });
+    });
+
+    row.addEventListener("keydown", (event) => {
+      const activeCard = row.querySelector(".active");
+      if (event.key === "Escape" && activeCard) {
+        const focusWasInside = activeCard.contains(document.activeElement);
+        selectCard(null);
+        if (focusWasInside) activeCard.querySelector(".card-toggle").focus();
+      }
+    });
+  </script>
+</body>
+</html>
